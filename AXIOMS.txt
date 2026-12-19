@@ -1,0 +1,8 @@
+'ConcaveMinimax.chord_numerator' depends on axioms: [propext]
+'ConcaveMinimax.corner_square_gap' depends on axioms: [propext]
+'ConcaveMinimax.strict_corner_factor' depends on axioms: [propext, Quot.sound]
+'ConcaveMinimax.two_sided_rescaling' depends on axioms: [propext]
+'ConcaveMinimax.example_9_over_4' does not depend on any axioms
+'ConcaveMinimax.example_16_over_9' does not depend on any axioms
+'ConcaveMinimax.example_25_over_16' does not depend on any axioms
+'ConcaveMinimax.example_49_over_25' does not depend on any axioms

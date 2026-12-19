@@ -1,0 +1,120 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,hyperref}
+\hypersetup{hidelinks,pdftitle={The exact piece count for relative approximation of concave costs},pdfauthor={K\"oksal Berkay Denkta\c{s}}}
+\addtolength{\textheight}{0.42in}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\arsinh}{arsinh}
+\title[Exact piece counts for concave costs]{The exact piece count for relative approximation of concave costs}
+\author{K\"oksal Berkay Denkta\c{s}}
+\thanks{ORCID: \href{https://orcid.org/0009-0008-9261-1007}{0009-0008-9261-1007}.}
+\subjclass[2020]{41A15, 41A25, 65D07, 90C26}
+\keywords{Concave optimization, relative approximation, piecewise affine, projective transformation}
+\begin{document}
+\begin{abstract}
+I determine the exact worst-case number of affine pieces needed to approximate a nonnegative concave, nondecreasing cost from above within a factor \(1+\varepsilon\) on a positive interval. It is the ceiling of \(\arcosh\sqrt{b/a}/\arcosh(1+2\varepsilon)\), even if the approximant must be an envelope of supporting lines. A projective normalization yields the upper bound, and explicit piecewise-affine costs attain the corresponding worst-case error for every fixed budget. I also give a value-and-slope oracle construction of the same order and the exact conversion to two-sided relative error.
+\end{abstract}
+\maketitle
+
+\section{Setting and result}
+Replacing a concave cost curve by line segments gives access to standard piecewise-linear optimization methods. The number of segments controls the size of that replacement. Stratila~\cite[Chapter 2]{Thesis} and Magnanti and Stratila~\cite[\S2.1]{MS} gave a relative approximation with inverse-linear dependence on the error tolerance and an inverse-square-root lower bound based on the square root cost. Their expanded paper asks for tighter bounds as the tolerance tends to zero. The question here is worst-case over all costs, without smoothness or strict concavity.
+
+Let \(f:[0,\infty)\to[0,\infty)\) be finite, concave and nondecreasing. Fix \(0<a<b\), \(R=b/a\), and \(\varepsilon>0\). A one-sided relative approximant satisfies \(f\le g\le(1+\varepsilon)f\) on \([a,b]\). Pieces are affine on intervals of a partition; allowing jumps at their boundaries will not improve the worst-case count.
+
+\begin{theorem}\label{main}
+The maximum over the stated class of costs of the minimum number of pieces is
+\[
+ N_*(R,\varepsilon)=
+ \left\lceil\frac{\arcosh\sqrt{R}}{\arcosh(1+2\varepsilon)}\right\rceil .
+\]
+The same count holds for envelopes of global supporting lines. Equivalently, with a budget of \(m\ge1\) pieces, the exact worst-case smallest multiplicative factor is
+\[
+ \frac{1+\cosh\!\left(\arcosh\sqrt{R}/m\right)}{2}.
+\]
+\end{theorem}
+
+For example, on \([1,100]\) at one percent one-sided error, \(15\) pieces always suffice and \(14\) do not suffice in general. For fixed \(R\), the theorem gives \(\lim_{\varepsilon\downarrow0}\sqrt{\varepsilon}\,N_*=\frac12\arcosh\sqrt R\). For the two-sided convention \(f/(1+\varepsilon)\le g\le(1+\varepsilon)f\), multiply the approximant by \(1+\varepsilon\); the exact one-sided parameter becomes \((1+\varepsilon)^2-1\). For two-sided error this gives scaled envelopes; if unscaled supporting lines are required, they remain majorants and the one-sided count applies. The conversion applies to the lower-bound convention of~\cite[\S2.1]{MS}. Earlier work on the sandwich algorithm~\cite{Rote} and on additive free-knot approximation~\cite{Frenzen} provides context, but their error criteria are different.
+
+\section{One affine piece and a projective normalization}
+A cost in the class that vanishes at a positive point vanishes everywhere: nonnegativity and monotonicity first make it zero up to the point, and concavity precludes a subsequent positive slope. The zero cost is handled by a single piece, so assume \(f>0\) on \([a,b]\).
+
+For any subinterval let \(C_f\) be its endpoint chord and put \(D=\max f/C_f\). This is the least possible one-sided factor for a single affine line. Indeed if \(\ell\) is admissible at factor \(D'\), its endpoint inequalities give \(\ell\le D'C_f\) by affinity, forcing \(D'\ge D\). Conversely \(D C_f\) works. If \(D>1\), it touches \(f\) at an interior point and extends to a global supporting line by concavity. If \(D=1\), the chord agrees with \(f\) throughout the interval, and its slope likewise supports \(f\) globally. Taking the minimum of the supporting lines of a feasible partition preserves the bound and uses at most one piece per line.
+
+Rescale the argument to make the target interval \([1,R]\). In the rest of this section \(f\) denotes the rescaled cost. Set
+\[
+ K=\sqrt R,\qquad J=\arcosh K,\qquad v=\sqrt{(K-1)/(K+1)}.
+\]
+Let \(t\in[-J/2,J/2]\), \(u=e^{2t}\), and use
+\begin{equation}\label{project}
+\begin{gathered}
+ x(u)=K\frac{(1-v)+(1+v)u}{(1+v)+(1-v)u},\\
+ G(u)=\bigl[(1+v)+(1-v)u\bigr]f(x(u)).
+\end{gathered}
+\end{equation}
+This maps the two endpoints to \(1,R\). The perspective transformation preserves concavity, maps affine functions to affine functions, and preserves relative ratios. In particular it sends an endpoint chord to the endpoint chord of the transformed cost on the corresponding interval. These facts follow by reweighting convex combinations by the positive affine denominator.
+
+The reference cost \(f_\circ(x)=\sqrt{2Rx-x^2-R}\) becomes a positive constant times \(\sqrt u\) under~\eqref{project}. Its logarithmic derivatives at \(1,R\) are \(1,0\), respectively. These are the endpoint values used to compare the transformed elasticities. The transformed elasticity \(uG'(u)/G(u)\) at a fixed \(u\) is an increasing affine function of \(f'(x)/f(x)\), since \(x'(u)>0\). Concavity and \(f(0)\ge0\) give \(f'_+(1)\le f(1)\), and monotonicity gives \(f'_-(R)\ge0\). Thus the left transformed elasticity is at most \(1/2\), and the right one is at least \(1/2\).
+
+For interior one-sided tangents of \(G\), write \(M\) for the slope and \(C\) for the intercept. Slopes are nonincreasing and intercepts are nondecreasing: for \(u<w\), use \(G(w)-G(u)\ge(w-u)M(w)\). Both are positive everywhere, by the right-end bound for \(M\) and the left-end bound for \(C\). At \(u=e^{2t}\), set \(\chi(t)=\frac12\log(C/M)\), with one-sided values at slope jumps. This is nondecreasing. The normalized tangent is \(M e^t+C e^{-t}\), proportional to \(\cosh(t-\chi)\). The elasticity bounds give \(\chi(-J/2+)\ge-J/2\) and \(\chi(J/2-)\le J/2\); the total increase is at most \(J\).
+
+\section{A chord bound and its sharp budget}
+\begin{lemma}\label{chord}
+For an interval \([\ell,r]\) in the \(t\) coordinate put \(\tau=r-\ell\) and \(\sigma=\chi(r-)-\chi(\ell+)\). The least one-line factor on the interval is at most \(\cosh^2((\tau+\sigma)/4)\).
+\end{lemma}
+\begin{proof}
+For \(z\) in the interval write \(d=z-\ell\), \(e=r-z\), \(A=z-\chi(\ell+)\), and \(B=z-\chi(r-)\). The two endpoint supporting lines bound \(G(e^{2z})\) from above. After normalizing values by division by \(e^t\), the endpoint-value ratios relative to the value at \(z\) are at least
+\[
+ \begin{aligned}\frac{\cosh(A-d)}{\cosh A}&=\cosh d-\tanh A\,\sinh d,\\ \frac{\cosh(B+e)}{\cosh B}&=\cosh e+\tanh B\,\sinh e.\end{aligned}
+\]
+The endpoint chord in the same normalization combines the two normalized endpoint values with weights \(\sinh e/\sinh\tau\) and \(\sinh d/\sinh\tau\), by direct interpolation in \(u=e^{2t}\). Its ratio to the normalized value at \(z\) is at least
+\[
+ 1-(\tanh A-\tanh B)\frac{\sinh d\,\sinh e}{\sinh\tau}.
+\]
+For \(A-B=\sigma\), minimize the product of the two coshes in the difference formula to obtain
+\(\tanh A-\tanh B\le 2\tanh(\sigma/2)\).
+Also \(\sinh d\,\sinh e\le\sinh^2(\tau/2)\) by the product-to-sum identity. Thus the chord ratio is at least
+\[1-\tanh(\sigma/2)\tanh(\tau/2).\]
+The function \(\log\tanh y\) is concave for \(y>0\), since its derivative \(2/\sinh(2y)\) decreases. This bounds the ratio below by \(1-\tanh^2((\tau+\sigma)/4)\), including the zero cases by continuity. Invert the bound and use the exact one-line criterion.
+\end{proof}
+
+Set \(h=2\arsinh\sqrt{\varepsilon}=\arcosh(1+2\varepsilon)\). Starting at the left endpoint, greedily take the longest interval whose chord factor is at most \(1+\varepsilon\). One-line feasibility is hereditary under restriction. The chord factor is continuous in the two endpoints, including the diagonal where it is \(1\), by positivity and uniform continuity of the cost on the compact interval. Thus each interval not reaching the right endpoint has factor exactly \(1+\varepsilon\). Lemma~\ref{chord} gives \(\tau+\sigma\ge2h\) for each such interval. Total lengths sum to \(J\), and the increases of \(\chi\) over disjoint interiors sum to at most \(J\). Each nonfinal interval therefore consumes at least \(2h\) of a total budget \(2J\); if there is another interval, its positive length must also fit in the budget. This proves termination and the count \(\lceil J/h\rceil\), including at integer \(J/h\). The construction certifies the optimum uniform count; it does not claim that finding the exact longest interval takes finitely many calls to an arbitrary oracle.
+
+\section{Matching costs}
+For any positive integer \(m\), split the \(t\)-interval into \(m\) equal cells of length \(h'=J/m\), and take their centers. Define \(G\) in the \(u\) coordinate by affine interpolation of \(\sqrt u\) at these centers. At each end extend to the boundary by the line through the nearest center and the next virtual center one step outside. All these lines are chords of \(\sqrt u\), so slopes decrease and \(G\) is positive and concave on the interval. Each end line has elasticity \(1/2\) at the boundary: the ratio of intercept to slope equals the product of the square roots of its two center coordinates, which is the boundary \(u\). Inverting~\eqref{project}, the cost has left logarithmic derivative \(1\) and right derivative \(0\). It extends linearly to zero at \(x=0\) and constantly past \(R\), hence belongs to the required class.
+
+In a cell normalize the center \(u\) to \(1\) and its value to \(1\). The neighboring centers, including virtual ones when necessary, have coordinates \(e^{-2h'},e^{2h'}\). The two cell endpoints, at \(e^{-h'},e^{h'}\), have values \(2/(1+e^{h'})\) and \(2e^{h'}/(1+e^{h'})\). Their chord has value \(4e^{h'}/(1+e^{h'})^2\) at the center. This gives a one-line obstruction of factor \(\cosh^2(h'/2)\). Any approximant of strictly smaller factor must have a breakpoint in the interior of every cell, and hence at least \(m+1\) pieces. Even if the approximant jumps, the limits of an affine restriction to an open cell must obey both endpoint inequalities.
+
+With budget \(m\), this proves a lower bound equal to the theorem's factor, and the upper bound attains that threshold. For fixed error it excludes every \(m<J/h\), which is precisely the claimed count.
+
+\section{A finite-query construction and a bounded-domain variant}
+An explicit algorithm uses values and right slopes only. On any subinterval \([u,w]\) in the physical coordinate, write \(M_f\) for the right slope. By the two endpoint tangents, the gap above the chord is at most
+\[
+ (w-u)(M_f(u)-M_f(w))/4.
+\]
+Indeed, if \(s\) is the chord slope, the gap is bounded by the lesser of \((x-u)(M_f(u)-s)\) and \((w-x)(s-M_f(w))\). Maximizing that lesser bound gives the inequality. Refine dyadically until this bound is no larger than \(\varepsilon f(u)\), then output the chord multiplied by \(1+\varepsilon\). The scaled chords agree at their endpoints.
+
+Start with doubling blocks \([a,2a],[2a,4a],\ldots\), truncating the last. For a block \([u,w]\), write \(X=(w-u)(M_f(u)-M_f(w))/f(u)\). The derivative bound \(uM_f(u)\le f(u)\) gives \(X\le(w-u)/u\le1\). At depth \(j\), at most \(\min(2^j,X/(4\varepsilon\,2^j))\) cells fail the rule, by telescoping slope differences and \(f\ge f(u)\). Summing over depths gives \(O(1+\sqrt{X/\varepsilon})\) calls per block. For \(R\ge2\) there are \(O(J)\) blocks. For \(1<R<2\) there is one block and \(X\le R-1=\sinh^2J=O(J^2)\). Thus \(O(1+J/\sqrt\varepsilon)\) queries suffice for \(0<\varepsilon\le1\). This is a count of value-and-slope calls under exact arithmetic, not a bit-cost statement about arbitrary real oracles.
+
+For nonnegative concave costs on a bounded interval \([\alpha,\beta]\), without monotonicity, set \(y=(x-\alpha)/(\beta-x)\), and transform the cost to \((1+y)f(x(y))\). This is concave, nonnegative on \(y\ge0\), and hence nondecreasing there. Affine pieces and relative error are preserved. For an interior target interval \([a,b]\) the theorem applies with
+\[
+ R=\frac{(b-\alpha)(\beta-a)}{(a-\alpha)(\beta-b)} .
+\]
+The inverse perspective of an extremizing cost extends continuously to the right boundary, because its ratio to \(1+y\) tends to its limiting slope by concavity. Thus the exact count applies in both directions.
+
+\section*{Reproducibility}
+The supplement checks rational extremizing costs and exact interval chord comparisons on piecewise-affine profiles. The Lean companion verifies algebraic identities and finite corner certificates, not the general concavity or the hyperbolic argument.
+
+\section*{AI Usage Declaration}
+GPT-6.3 Astra (OpenAI) assisted with literature exploration and proof development. AI tools also assisted with drafting, the Lean companion, and reproducibility checks. The roles of proof, exact computation, and Lean are distinguished above.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Thesis} D.~Stratila, \emph{Combinatorial optimization problems with concave costs}, PhD thesis, Massachusetts Institute of Technology, 2009. \href{https://dspace.mit.edu/entities/publication/def9161f-db68-4ce5-be66-698e6abb06fc}{Repository}.
+\bibitem{MS} T.~L. Magnanti and D.~Stratila, \emph{Separable concave optimization approximately equals piecewise-linear optimization}, IPCO 2004, LNCS \textbf{3064}, 234--243. \href{https://doi.org/10.1007/978-3-540-25960-2_18}{DOI}. Expanded version (2012), \href{https://arxiv.org/abs/1201.3148}{arXiv:1201.3148}.
+\bibitem{Rote} G.~Rote, \emph{The convergence rate of the sandwich algorithm for approximating convex functions}, Computing \textbf{48} (1992), 337--361.
+\bibitem{Frenzen} C.~L. Frenzen, T.~Sasao and J.~T. Butler, \emph{On the number of segments needed in a piecewise linear approximation}, J. Comput. Appl. Math. \textbf{234} (2010), 437--446. \href{https://doi.org/10.1016/j.cam.2009.12.035}{DOI}.
+\end{thebibliography}
+\end{document}
