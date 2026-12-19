@@ -1,16 +1,26 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite the preprint."
-type: article
-title: "The exact piece count for relative approximation of concave costs"
+message: If you use this work, please cite the preprint.
+type: software
+title: The exact piece count for relative approximation of concave costs
 authors:
-  - family-names: "Denktaş"
-    given-names: "Köksal Berkay"
-    orcid: "https://orcid.org/0009-0008-9261-1007"
-version: 1.0.0
+- family-names: Denktaş
+  given-names: Köksal Berkay
+  orcid: https://orcid.org/0009-0008-9261-1007
+version: 1.0.1
 license: CC-BY-4.0
 keywords:
-  - "concave costs"
-  - "relative approximation"
-  - "piecewise-affine approximation"
-  - "minimax"
-  - "separable concave optimization"
+- concave costs
+- relative approximation
+- piecewise-affine approximation
+- minimax
+- separable concave optimization
+repository-code: https://github.com/KoksalBerkay/concave-cost-minimax
+preferred-citation:
+  type: unpublished
+  title: The exact piece count for relative approximation of concave costs
+  authors:
+  - family-names: Denktaş
+    given-names: Köksal Berkay
+    orcid: https://orcid.org/0009-0008-9261-1007
+  year: 2026
+  doi: 10.5281/zenodo.25424493

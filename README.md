@@ -2,6 +2,8 @@
 
 Köksal Berkay Denktaş · ORCID [0009-0008-9261-1007](https://orcid.org/0009-0008-9261-1007)
 
+Preprint DOI [`10.5281/zenodo.25424493`](https://doi.org/10.5281/zenodo.25424493).
+
 - [Manuscript PDF](paper/Denktas%20-%20The%20exact%20piece%20count%20for%20relative%20approximation%20of%20concave%20costs.pdf) and [editable LaTeX](paper/paper.tex).
 - `ConcaveMinimax.lean`: four symbolic arithmetic facts and four explicit rational corner certificates, including the obstruction factor and two-sided rescaling. This is not a Lean formalization of arbitrary concavity, the hyperbolic argument or the minimax theorem.
 - `verify.py`: independently replays 104 rational extremizing functions (728 sharp cells) and thousands of interval comparisons on 160 additional rational piecewise-affine profiles. It uses exact fractions, not floating-point tolerances.
